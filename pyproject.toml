@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tc-htb-hierarchy-reconciler"
+version = "1.0.0"
+description = "Atomic, recoverable replacement of Linux HTB hierarchy trees under live traffic"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Feedback Task Agent" }]
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["PyYAML"]
+
+[project.scripts]
+htb-reconciler = "htb_reconciler.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["htb_reconciler*"]

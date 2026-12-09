@@ -1,0 +1,100 @@
+{
+  "version": "prod-v2",
+  "name": "production-htb",
+  "interface": "eth0",
+  "root_handle": "1:",
+  "fallback_minor": 99,
+  "fallback_rate": "10mbit",
+  "fallback_ceil": "10mbit",
+  "default_burst_bytes": 1514,
+  "selector_pref_start": 60000,
+  "transition_drain_seconds": 0.05,
+  "rollback_timeout_seconds": 2.0,
+  "classes": [
+    {
+      "id": "default",
+      "minor": 99,
+      "default": true,
+      "rate": "10mbit",
+      "ceil": "10mbit",
+      "burst": 1514,
+      "cburst": 1514
+    },
+    {
+      "id": "business",
+      "minor": 10,
+      "rate": "360mbit",
+      "ceil": "360mbit",
+      "burst": 1514,
+      "cburst": 1514,
+      "quantum": 1514,
+      "priority": 0,
+      "filters": [
+        {
+          "id": "business-tcp-443",
+          "priority": 10,
+          "class": "business",
+          "protocol": "ip",
+          "matches": [
+            {"kind": "dport", "value": 443, "mask": "0xffff"},
+            {"kind": "ip_proto", "value": 6, "mask": "0xff"}
+          ]
+        },
+        {
+          "id": "business-tcp-8080",
+          "priority": 11,
+          "class": "business",
+          "protocol": "ip",
+          "matches": [
+            {"kind": "dport", "value": 8080, "mask": "0xffff"},
+            {"kind": "ip_proto", "value": 6, "mask": "0xff"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "minor": 11,
+      "rate": "180mbit",
+      "ceil": "220mbit",
+      "burst": 1514,
+      "cburst": 1514,
+      "quantum": 1514,
+      "priority": 1,
+      "filters": [
+        {
+          "id": "video-udp-5004",
+          "priority": 20,
+          "class": "video",
+          "protocol": "ip",
+          "matches": [
+            {"kind": "dport", "value": 5004, "mask": "0xffff"},
+            {"kind": "ip_proto", "value": 17, "mask": "0xff"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bulk",
+      "minor": 20,
+      "rate": "420mbit",
+      "ceil": "500mbit",
+      "burst": 4096,
+      "cburst": 4096,
+      "quantum": 4096,
+      "priority": 3,
+      "filters": [
+        {
+          "id": "bulk-udp-9000",
+          "priority": 30,
+          "class": "bulk",
+          "protocol": "ip",
+          "matches": [
+            {"kind": "dport", "value": 9000, "mask": "0xffff"},
+            {"kind": "ip_proto", "value": 17, "mask": "0xff"}
+          ]
+        }
+      ]
+    }
+  ]
+}
